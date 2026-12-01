@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonpaw Studio · Custom fursuits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F8F4FB;--surface:#fff;--ink:#231942;--muted:#5a5575;--line:#ddd5ea;--accent:#D6336C;--accent-ink:#fff;--teal:#0F6B73;--sun:#FFC83D;--tint:#EDE4F7;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132B;--surface:#211B3D;--ink:#F3EEFA;--muted:#B5AECB;--line:#3a3260;--accent:#FF6A97;--accent-ink:#1a1030;--teal:#5CD0D6;--tint:#2b2450;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17132B;--surface:#211B3D;--ink:#F3EEFA;--muted:#B5AECB;--line:#3a3260;--accent:#FF6A97;--accent-ink:#1a1030;--teal:#5CD0D6;--tint:#2b2450;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font:800 1.25rem var(--display);text-decoration:none;display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:13px 24px;font:600 1rem var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.sm{padding:9px 18px;font-size:.95rem}
+nav a.btn{color:var(--accent-ink)}
+.status{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:.95rem;background:var(--tint);padding:6px 14px;border-radius:999px}
+.status i{width:9px;height:9px;border-radius:50%;background:#2fb457;display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero p.lead{font-size:1.2rem;color:var(--muted);margin:20px 0 28px;max-width:34em}
+.hero .status{margin-bottom:20px}
+.builder{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:20px}
+.stage{background:var(--tint);border-radius:20px;display:grid;place-items:center;padding:12px;aspect-ratio:1/.86}
+.stage svg{width:min(100%,330px);height:auto}
+.fur{transition:fill .25s}
+.ctl{margin-top:16px}
+.ctl h3{font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 15px;font:500 .95rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent)}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.summary b{font-family:var(--display);font-size:1.1rem}
+/* work */
+.head-line{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head-line p{color:var(--muted);max-width:30em}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tile .pic{background:var(--tint);padding:14px;display:grid;place-items:center}
+.tile svg{width:100%;max-width:200px;height:auto}
+.tile div.cap{padding:14px 16px 16px}
+.tile .cap p{color:var(--muted);font-size:.95rem}
+/* process */
+.process{background:var(--tint)}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+.steps li{position:relative;padding:34px 16px 0 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .85rem var(--display);display:grid;place-items:center;z-index:1}
+.steps li::after{content:"";position:absolute;left:28px;right:0;top:13px;border-top:2px dashed var(--ink);opacity:.35}
+.steps li:last-child::after{display:none}
+.steps p{color:var(--muted);font-size:.95rem;margin-top:6px}
+/* pricing */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.plan.pop{border:2px solid var(--accent)}
+.plan .price{font:800 2rem var(--display)}
+.plan .price small{font:500 .95rem var(--body);color:var(--muted)}
+.plan ul{margin:0;padding-left:20px;color:var(--muted);flex:1}
+.note{margin-top:20px;color:var(--muted);font-size:.95rem}
+/* faq + form */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font:600 1.05rem var(--body);cursor:pointer;list-style-position:outside}
+details p{color:var(--muted);margin-top:8px}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+input,select,textarea{font:400 1rem var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
+textarea{min-height:110px;resize:vertical}
+#msg{min-height:1.5em;font-weight:600;color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+.hero,.split{grid-template-columns:1fr;gap:36px}
+.grid4{grid-template-columns:repeat(2,1fr)}
+.grid3{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr;gap:20px}
+.steps li{padding:0 0 0 44px}.steps li::after{display:none}
+nav a:not(.btn){display:none}
+section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fur{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="logo" href="#top" aria-label="Moonpaw Studio home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--sun)"/><circle cx="17" cy="11" r="9" fill="var(--bg)"/></svg>Moonpaw Studio</a>
+<nav>
+<a href="#work">Our work</a><a href="#process">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<a class="btn sm" href="#quote">Get a quote</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<span class="status"><i></i>2 of 6 spring slots open</span>
+<h1>Fursuits built around your character.</h1>
+<p class="lead">Custom heads, partials, and full suits, handmade in small batches. Try a look on the right, then send it to us as your starting point.</p>
+<a class="btn" href="#quote">Start a commission</a>
+</div>
+<div class="builder" aria-label="Fursuit head preview">
+<div class="stage" id="stage" role="img" aria-label="Preview of the head you are designing"></div>
+<div class="ctl"><h3>Ears</h3><div class="row" id="ears"></div></div>
+<div class="ctl"><h3>Fur</h3><div class="row" id="furs"></div></div>
+<div class="ctl"><h3>Eyes</h3><div class="row" id="eyes"></div></div>
+<div class="summary"><b id="sum"></b><button class="btn sm" id="use" type="button">Use this look</button></div>
+</div>
+</div>
+
+<section id="work" style="padding-top:24px">
+<div class="wrap">
+<div class="head-line"><h2>Recent builds</h2><p>Every suit starts from a character sheet. Here are four that left the studio this season.</p></div>
+<div class="grid4" id="tiles"></div>
+</div>
+</section>
+
+<section id="process" class="process">
+<div class="wrap">
+<h2>From reference sheet to doorstep</h2>
+<ol class="steps">
+<li><h3>Send your reference</h3><p>Share your character sheet and what you want in a suit.</p></li>
+<li><h3>Get a quote</h3><p>We confirm price and timeline. A 30% deposit holds your slot.</p></li>
+<li><h3>We build it</h3><p>Pattern, fur, foam, and finishing, with progress photos along the way.</p></li>
+<li><h3>Check the fit</h3><p>Try it on, send photos, and we adjust before shipping.</p></li>
+<li><h3>It ships</h3><p>Tracked delivery, plus a care guide for washing and storage.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="pricing">
+<div class="wrap">
+<div class="head-line"><h2>Pricing</h2><p>Starting prices for a standard build. Your quote depends on design detail and extras.</p></div>
+<div class="grid3">
+<div class="plan"><h3>Head</h3><div class="price">$650 <small>and up</small></div><ul><li>Sculpted foam base</li><li>Moving jaw available</li><li>Embroidered or printed eyes</li></ul><a class="btn sm" href="#quote" data-type="Head">Quote a head</a></div>
+<div class="plan pop"><h3>Partial</h3><div class="price">$1,400 <small>and up</small></div><ul><li>Head, tail, and paws</li><li>Matching fur and markings</li><li>Most popular at conventions</li></ul><a class="btn sm" href="#quote" data-type="Partial">Quote a partial</a></div>
+<div class="plan"><h3>Full suit</h3><div class="price">$2,600 <small>and up</small></div><ul><li>Head, bodysuit, paws, and tail</li><li>Digitigrade legs available</li><li>Two fitting rounds included</li></ul><a class="btn sm" href="#quote" data-type="Full suit">Quote a full suit</a></div>
+</div>
+<p class="note">Sample prices for this design. Replace with your real rates before launch.</p>
+</div>
+</section>
+
+<section id="faq" style="padding-top:0">
+<div class="wrap split">
+<div>
+<h2 style="margin-bottom:20px">Questions</h2>
+<details><summary>How long does a build take?</summary><p>Most suits take 8 to 12 weeks from deposit. Your quote gives a firm date.</p></details>
+<details><summary>Do I need to send measurements?</summary><p>Yes. After you book, we send a simple measuring guide with photos.</p></details>
+<details><summary>Do you ship internationally?</summary><p>Yes. Shipping is quoted at the end of the build, when the final box size is known.</p></details>
+<details><summary>Can you build another artist’s design?</summary><p>Yes, with the artist’s written permission. Send the reference sheet and we’ll check it together.</p></details>
+</div>
+<div id="quote">
+<h2 style="margin-bottom:20px">Request a quote</h2>
+<div class="form">
+<label>Your name<input id="f-name" autocomplete="name"></label>
+<label>Email<input id="f-email" type="email" autocomplete="email"></label>
+<label>What do you want built?<select id="f-type"><option>Head</option><option>Partial</option><option>Full suit</option><option>Not sure yet</option></select></label>
+<label>Character and ideas<textarea id="f-note" placeholder="Species, colors, links to your reference sheet"></textarea></label>
+<button class="btn" id="send" type="button">Send request</button>
+<p id="msg" role="status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Moonpaw Studio. Handmade fursuits.</span><span>Replies within 3 working days.</span></div></footer>
+
+<script>
+var EARS={fox:[[[42,98],[30,12],[92,56]]],wolf:[[[40,100],[38,26],[94,58]]],cat:[[[34,96],[44,22],[104,54]]],bunny:[[[60,96],[50,4],[86,8],[92,86]]]};
+var FURS=[["Ember","#E2762B"],["Snow","#EEF0F4"],["Shadow","#4A4458"],["Honey","#E8B65A"],["Orchid","#A66CD9"],["Lagoon","#3FB6B2"]];
+var EYES=[["green","#3DAA5C"],["amber","#E0A100"],["sky","#3D8FE0"],["rose","#D9487D"]];
+var S={ear:"fox",fur:0,eye:0};
+function cen(p){var x=0,y=0;p.forEach(function(q){x+=q[0];y+=q[1]});return [x/p.length,y/p.length]}
+function head(ear,fur,eye){
+var out='<svg viewBox="0 0 200 190" aria-hidden="true">';
+function ears(m){EARS[ear].forEach(function(p){
+var pts=p.map(function(q){return (m?200-q[0]:q[0])+","+q[1]}).join(" ");
+var c=cen(p),cx=m?200-c[0]:c[0],cy=c[1];
+out+='<polygon class="fur" points="'+pts+'" fill="'+fur+'" stroke="'+fur+'" stroke-width="10" stroke-linejoin="round"/>';
+out+='<polygon points="'+pts+'" fill="#F2A7B8" opacity=".75" transform="translate('+cx+' '+cy+') scale(.5) translate('+(-cx)+' '+(-cy)+')"/>'})}
+ears(0);ears(1);
+out+='<ellipse class="fur" cx="100" cy="118" rx="68" ry="58" fill="'+fur+'"/>';
+out+='<ellipse cx="100" cy="144" rx="36" ry="24" fill="#FFF4E6"/>';
+[72,128].forEach(function(x){out+='<ellipse cx="'+x+'" cy="106" rx="14" ry="16" fill="#fff"/><circle cx="'+x+'" cy="108" r="10" fill="'+eye+'"/><circle cx="'+x+'" cy="108" r="5" fill="#231942"/><circle cx="'+(x+3)+'" cy="103" r="3" fill="#fff"/>'});
+out+='<ellipse cx="100" cy="130" rx="11" ry="7.5" fill="#231942"/>';
+out+='<path d="M100 137v8M100 145q-9 8-18 2M100 145q9 8 18 2" fill="none" stroke="#231942" stroke-width="3" stroke-linecap="round"/></svg>';
+return out}
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e}
+function render(){
+document.getElementById("stage").innerHTML=head(S.ear,FURS[S.fur][1],EYES[S.eye][1]);
+document.getElementById("sum").textContent=S.ear.charAt(0).toUpperCase()+S.ear.slice(1)+" ears, "+FURS[S.fur][0]+" fur, "+EYES[S.eye][0]+" eyes";
+document.querySelectorAll("#ears .chip").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===S.ear)});
+document.querySelectorAll("#furs .sw").forEach(function(b,i){b.setAttribute("aria-pressed",i===S.fur)});
+document.querySelectorAll("#eyes .sw").forEach(function(b,i){b.setAttribute("aria-pressed",i===S.eye)})}
+Object.keys(EARS).forEach(function(k){var b=el("button","chip",k.charAt(0).toUpperCase()+k.slice(1));b.type="button";b.dataset.v=k;b.onclick=function(){S.ear=k;render()};document.getElementById("ears").appendChild(b)});
+FURS.forEach(function(f,i){var b=el("button","sw");b.type="button";b.style.background=f[1];b.setAttribute("aria-label",f[0]+" fur");b.onclick=function(){S.fur=i;render()};document.getElementById("furs").appendChild(b)});
+EYES.forEach(function(f,i){var b=el("button","sw");b.type="button";b.style.background=f[1];b.setAttribute("aria-label",f[0]+" eyes");b.onclick=function(){S.eye=i;render()};document.getElementById("eyes").appendChild(b)});
+render();
+[["Ember","Full suit","fox",0,0],["Sable","Partial","wolf",2,1],["Mochi","Head","cat",1,2],["Clover","Partial","bunny",3,3]].forEach(function(w){
+var t=el("div","tile");t.innerHTML='<div class="pic">'+head(w[2],FURS[w[3]][1],EYES[w[4]][1])+'</div>';
+var c=el("div","cap");c.appendChild(el("h3","",w[0]));c.appendChild(el("p","",w[1]+", "+w[2]));t.appendChild(c);document.getElementById("tiles").appendChild(t)});
+function toQuote(type,note){
+if(type)document.getElementById("f-type").value=type;
+if(note)document.getElementById("f-note").value=note;
+document.getElementById("quote").scrollIntoView();document.getElementById("f-name").focus({preventScroll:true})}
+document.getElementById("use").onclick=function(){toQuote("",'Starting look: '+document.getElementById("sum").textContent+'. ')};
+document.querySelectorAll("[data-type]").forEach(function(a){a.addEventListener("click",function(){document.getElementById("f-type").value=a.dataset.type})});
+document.getElementById("send").onclick=function(){
+var n=document.getElementById("f-name").value.trim(),e=document.getElementById("f-email").value.trim(),m=document.getElementById("msg");
+m.style.color="var(--accent)";
+if(!n){m.textContent="Enter your name so we know who to reply to.";return}
+if(e.indexOf("@")<1){m.textContent="Enter a valid email address so we can send your quote.";return}
+m.style.color="var(--teal)";m.textContent="Request sent. We’ll reply within 3 working days."}
+</script>
+</body>
+</html>
